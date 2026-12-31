@@ -1,0 +1,13 @@
+{
+  "mode": "two-players",
+  "notes": "Demonstrates an off-beat reset followed by Undo restoring the prior x2 streak, then landing a Knight Fork on c7.",
+  "events": [
+    { "timeMs": 500, "san": "1. Nc3" },
+    { "timeMs": 1005, "san": "1...e5" },
+    { "timeMs": 1750, "san": "2. Nb5" },
+    { "undo": true },
+    { "timeMs": 2010, "san": "2. Nb5" },
+    { "timeMs": 2495, "san": "2...Qh4" },
+    { "timeMs": 3000, "san": "3. Nxc7+", "highlight": "FORK" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "two-players",
+  "notes": "Italian Game opening (1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5) timed to the 120 BPM pulse for a x6 streak, followed by 4. Bxf7+ triggering FORK.",
+  "events": [
+    { "timeMs": 500, "san": "1. e4" },
+    { "timeMs": 1020, "san": "1...e5" },
+    { "timeMs": 1485, "san": "2. Nf3" },
+    { "timeMs": 2040, "san": "2...Nc6" },
+    { "timeMs": 2510, "san": "3. Bc4" },
+    { "timeMs": 2990, "san": "3...Bc5" },
+    { "timeMs": 3740, "san": "4. Bxf7+", "highlight": "FORK" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "phonkchess-rhythm-kit",
+  "version": "1.0.0",
+  "description": "Offline 120 BPM beat-window streak trainer, 8x8 chess fork detector, and tactical opening drills for Phonk Chess (phonkchess.org).",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "bin": {
+    "phonkchess-kit": "./bin/phonkchess-kit.js"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "index.js",
+    "index.d.ts",
+    "bin/",
+    "guides/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test test/index.test.js"
+  },
+  "keywords": [
+    "phonk-chess",
+    "rhythm-chess",
+    "chess",
+    "chess-forks",
+    "metronome",
+    "120bpm",
+    "tactics",
+    "cli",
+    "offline-tool"
+  ],
+  "author": "Phonk Chess Community Contributors",
+  "license": "MIT",
+  "homepage": "https://phonkchess.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cydiz/phonkchess-rhythm-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cydiz/phonkchess-rhythm-kit/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

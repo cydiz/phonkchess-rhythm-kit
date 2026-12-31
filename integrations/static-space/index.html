@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phonk Chess 120 BPM Beat Trainer &amp; Fork Explorer — Offline Companion</title>
+  <meta name="description" content="Practice Phonk Chess 120 BPM beat streaks (±110 ms window), test 8x8 knight and bishop forks offline, and study verified tactical highlight drills for phonkchess.org.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0d0e10">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>PHONK CHESS <b>RHYTHM KIT</b></span>
+      </div>
+      <nav aria-label="Primary links">
+        <a href="https://phonkchess.org/" rel="noopener">Play Phonk Chess</a>
+        <a href="https://phonkchess.org/#how" rel="noopener">How to Play</a>
+        <a href="https://phonkchess.org/#faq" rel="noopener">FAQ</a>
+        <a href="https://github.com/cydiz/phonkchess-rhythm-kit" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>120 BPM Beat Trainer &amp; 8×8 Chess Fork Explorer</h1>
+      <p>
+        An independent, offline MIT companion tool for
+        <a href="https://phonkchess.org/" rel="noopener">Phonk Chess (phonkchess.org)</a>.
+        Dial in the verified <strong>120 BPM pulse (±110 ms on-beat window)</strong>, test
+        <strong>FORK</strong> geometries on an interactive 8×8 grid, and practice verified opening
+        lines before launching the full 3D browser board.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://phonkchess.org/" rel="noopener">Play Live 3D Phonk Chess →</a>
+        <a class="btn" href="https://phonkchess.org/embed/board" rel="noopener">Open Direct Rhythm Board</a>
+      </div>
+    </section>
+
+    <section class="grid-2" aria-label="Interactive tools">
+      <article class="card" id="beat-trainer">
+        <h2>1. 120 BPM Beat-Window Trainer</h2>
+        <p class="muted">
+          Mirrors Phonk Chess's 500 ms beat period and ±0.22 beat (±110 ms) tolerance. Tap
+          <strong>Complete Move</strong> (or press <kbd>Space</kbd>) as the active bar transitions.
+        </p>
+
+        <div class="bars" id="beatBars" aria-label="Four-bar beat indicator">
+          <div class="bar" data-bar="1">1</div>
+          <div class="bar" data-bar="2">2</div>
+          <div class="bar" data-bar="3">3</div>
+          <div class="bar" data-bar="4">4</div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><span class="label">Streak</span><strong id="streakVal">×0</strong></div>
+          <div class="stat"><span class="label">Best</span><strong id="bestVal">×0</strong></div>
+          <div class="stat"><span class="label">Last Offset</span><strong id="offsetVal">—</strong></div>
+          <div class="stat"><span class="label">Accuracy</span><strong id="accVal">0%</strong></div>
+        </div>
+
+        <div id="statusBadge" class="status-badge" role="status">Press Start Pulse to begin</div>
+
+        <div class="controls">
+          <button id="togglePulseBtn" class="btn primary" type="button">Start Pulse</button>
+          <button id="tapMoveBtn" class="btn" type="button" disabled>Complete Move (Space)</button>
+          <button id="undoTapBtn" class="btn" type="button" disabled>Undo Move</button>
+          <button id="audioToggleBtn" class="btn" type="button" aria-pressed="false">Synth Click: Off</button>
+          <button id="exportCsvBtn" class="btn" type="button" disabled>Export CSV</button>
+        </div>
+
+        <div class="log-box" id="tapLog" aria-live="polite">No moves logged yet.</div>
+      </article>
+
+      <article class="card" id="fork-explorer">
+        <h2>2. Interactive 8×8 Fork Geometry Checker</h2>
+        <p class="muted">
+          Choose a piece, click a square to place it (or load a preset drill), then shift-click
+          or toggle targets to inspect whether the attack triggers a <strong>FORK</strong> highlight.
+        </p>
+
+        <div class="fork-controls">
+          <label>
+            Piece
+            <select id="pieceSelect">
+              <option value="N">Knight (N)</option>
+              <option value="B">Bishop (B)</option>
+              <option value="R">Rook (R)</option>
+              <option value="Q">Queen (Q)</option>
+              <option value="P">White Pawn (P)</option>
+              <option value="p">Black Pawn (p)</option>
+            </select>
+          </label>
+          <label>
+            Click Mode
+            <select id="clickModeSelect">
+              <option value="attacker">Place Attacker</option>
+              <option value="target">Toggle Target</option>
+            </select>
+          </label>
+          <button id="presetKnightBtn" class="btn small" type="button">3. Nxc7+ Fork</button>
+          <button id="presetItalianBtn" class="btn small" type="button">4. Bxf7+ Fork</button>
+          <button id="presetPawnBtn" class="btn small" type="button">7. d4 Pawn Fork</button>
+        </div>
+
+        <div id="boardGrid" class="chess-board" role="grid" aria-label="8 by 8 chess fork board"></div>
+        <div id="forkSummary" class="fork-summary"></div>
+      </article>
+    </section>
+
+    <section class="card drills-section">
+      <h2>3. Verified Phonk Chess Highlight Drills</h2>
+      <p class="muted">
+        Practice these lines in <strong>Two players</strong> mode on
+        <a href="https://phonkchess.org/" rel="noopener">phonkchess.org</a> (zero clock, unlimited
+        Undo streak recovery) or read the full walkthrough in the
+        <a href="https://phonkchess.org/#how" rel="noopener">How to Play section</a>.
+      </p>
+      <div class="drill-list" id="drillList">
+        <div class="drill-item">
+          <h3>Knight Fork Preview — <code>1. Nc3 e5 2. Nb5 Qh4 3. Nxc7+</code></h3>
+          <p>Matches the built-in "Preview a highlight" sequence: Knight on <code>c7</code> forks Black's king (<code>e8</code>) and rook (<code>a8</code>).</p>
+        </div>
+        <div class="drill-item">
+          <h3>Italian Game ×6 Streak + Fork — <code>1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bxf7+</code></h3>
+          <p>Time the first six plies on-beat for <code>×6</code>, trigger a bishop <code>FORK</code> on <code>e8</code> &amp; <code>g8</code>, then tap Undo to test castling (<code>O-O</code>).</p>
+        </div>
+        <div class="drill-item">
+          <h3>Two Knights Attack Fork — <code>1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7</code></h3>
+          <p>Classic knight fork on <code>f7</code> threatening Black's queen (<code>d8</code>) and rook (<code>h8</code>).</p>
+        </div>
+        <div class="drill-item">
+          <h3>Scholar's Mate Split-Screen Finish — <code>1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7#</code></h3>
+          <p>Triggers the checkmate visual impact and unlocks the post-game <strong>Replay hit</strong> button.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>
+        Independent MIT offline companion for
+        <a href="https://phonkchess.org/" rel="noopener">Phonk Chess</a> ·
+        <a href="https://phonkchess.org/contact" rel="noopener">Site Contact</a> ·
+        <a href="https://phonkchess.org/privacy" rel="noopener">Privacy</a> ·
+        <a href="https://phonkchess.org/terms" rel="noopener">Terms</a>
+      </p>
+      <p class="muted">Not affiliated with Roblox or @tonman111. Zero tracking, runs 100% locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

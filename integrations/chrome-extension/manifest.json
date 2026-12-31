@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Phonk Chess Beat & Fork Reference",
+  "version": "1.0.0",
+  "description": "Zero-permission offline 120 BPM beat-window calculator and chess fork checker for Phonk Chess (phonkchess.org).",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Phonk Chess Beat & Fork Reference",
+    "default_icon": {
+      "128": "icon-128.png"
+    }
+  },
+  "icons": {
+    "128": "icon-128.png"
+  }
+}
