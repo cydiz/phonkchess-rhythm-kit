@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cydiz.github.io/phonkchess-rhythm-kit/sitemap.xml

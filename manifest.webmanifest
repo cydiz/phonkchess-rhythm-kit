@@ -1,0 +1,24 @@
+{
+  "name": "Phonk Chess Rhythm & Fork Kit",
+  "short_name": "PhonkChessKit",
+  "description": "Offline 120 BPM beat-window trainer and 8x8 chess fork explorer for Phonk Chess (phonkchess.org).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#c1fa19",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
